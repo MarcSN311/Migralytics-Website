@@ -8,8 +8,9 @@ No build tools, no third-party requests: fonts (Atkinson Hyperlegible Next and M
 
 | Path | What |
 |------|------|
-| `index.html` | The built page. Don't edit by hand. |
+| `index.html` | The built English page. Don't edit by hand. |
 | `src/index.template.html` | The page source with `{{PLACEHOLDERS}}`. |
+| `de.html`, `src/index.de.template.html` | German version. Same structure as the English template; change both together. |
 | `impressum.html`, `src/impressum.template.html` | Legal notice. Name, address and email are set at the top of `tools/build.py`. |
 | `examples/analysis.py`, `examples/analysis.R` | The example scripts shown on the page. |
 | `sample/` | Invented one-year export in the app's real CSV format, plus a zip for download. |

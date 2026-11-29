@@ -11,6 +11,9 @@
 <meta property="og:description" content="Free migraine and headache diary. Your data stays on your phone.">
 <meta property="og:image" content="assets/icon-192.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="alternate" hreflang="en" href="https://migralytics.app/">
+<link rel="alternate" hreflang="de" href="https://migralytics.app/de.html">
+<link rel="alternate" hreflang="x-default" href="https://migralytics.app/">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -116,7 +119,11 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .site-nav a:hover { color: var(--paper); background: var(--surface); }
 .site-nav .btn { min-height: 40px; padding: 0 16px; font-size: var(--t-sm); margin-left: 8px; color: var(--night); }
 .site-nav .btn:hover { color: var(--night); background: #fff; }
-@media (max-width: 860px) { .site-nav a:not(.btn) { display: none; } }
+.site-nav a.lang { color: var(--paper); border: 1px solid var(--line); min-height: 40px; display: inline-flex; align-items: center; margin-left: 8px; }
+.site-nav a.lang:hover { background: var(--raised); }
+@media (max-width: 860px) { .site-nav a:not(.btn):not(.lang) { display: none; } }
+.site-nav a { white-space: nowrap; }
+@media (max-width: 420px) { .site-head .wrap { gap: 12px; } .site-nav a.lang, .site-nav .btn { padding: 0 11px; margin-left: 4px; } .brand { font-size: var(--t-base); } }
 
 /* Hero */
 .hero { padding-top: clamp(48px, 9vw, 110px); }
@@ -419,6 +426,7 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
       <a href="#privacy">Privacy</a>
       <a href="#free">Price</a>
       <a href="#data">Your data in Python and R</a>
+      <a class="lang" href="de.html" hreflang="de" lang="de">Deutsch</a>
       <a class="btn btn-paper" href="{{PLAY_URL}}">Get the app</a>
     </nav>
   </div>
@@ -744,24 +752,34 @@ document.documentElement.classList.add('js');
   var DATA = '{{CAL_DATA}}';
   var START = Date.UTC(2025, 11, 1);
   var DAY = 864e5;
-  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var WEEKDAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  var LEVEL = { '1': 'mild', '2': 'moderate', '3': 'strong', '4': 'very strong' };
+  // Texts of this page's language
+  var L = {
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    weekdays: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+    dayLabels: ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'],
+    dayLetters: ['M','T','W','T','F','S','S'],
+    level: { '1': 'mild', '2': 'moderate', '3': 'strong', '4': 'very strong' },
+    none: 'no headache', headache: 'headache', migraine: 'migraine, ', unknown: 'nothing logged',
+    date: function (wd, day, month, year) { return wd + ', ' + day + ' ' + month + ' ' + year; },
+    monthCount: function (m, h) { return m + ' migraine ' + (m === 1 ? 'day' : 'days') + ', ' + h + ' headache ' + (h === 1 ? 'day' : 'days'); },
+    copy: 'Copy code', copied: 'Copied', copyFailed: 'Select the code to copy it'
+  };
+  var MONTHS = L.months, LEVEL = L.level;
   function describe(s) {
-    if (s === 'n') return 'no headache';
-    if (s === 'h') return 'headache';
-    if (LEVEL[s]) return 'migraine, ' + LEVEL[s];
-    return 'nothing logged';
+    if (s === 'n') return L.none;
+    if (s === 'h') return L.headache;
+    if (LEVEL[s]) return L.migraine + LEVEL[s];
+    return L.unknown;
   }
   function dateText(i) {
     var d = new Date(START + i * DAY);
-    return WEEKDAYS[(d.getUTCDay() + 6) % 7] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    return L.date(L.weekdays[(d.getUTCDay() + 6) % 7], d.getUTCDate(), MONTHS[d.getUTCMonth()], d.getUTCFullYear());
   }
 
   // Year grid
   var grid = document.getElementById('year');
   var weeks = Math.ceil(DATA.length / 7);
-  var labels = ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
+  var labels = L.dayLabels;
   for (var r = 0; r < 7; r++) {
     var dl = document.createElement('span');
     dl.className = 'dlabel'; dl.textContent = labels[r]; dl.style.gridRow = r + 2; dl.setAttribute('aria-hidden', 'true');
@@ -800,7 +818,8 @@ document.documentElement.classList.add('js');
     tip.textContent = text;
     var g = grid.getBoundingClientRect(), b = cell.getBoundingClientRect();
     var x = b.left - g.left + b.width / 2;
-    x = Math.max(110, Math.min(g.width - 110, x));
+    var half = tip.offsetWidth / 2 + 4;
+    x = Math.max(half, Math.min(g.width - half, x));
     tip.style.left = x + 'px'; tip.style.top = (b.top - g.top) + 'px';
     tip.classList.add('on');
   }
@@ -828,7 +847,7 @@ document.documentElement.classList.add('js');
   // November in the app's month calendar
   var NOV = 335; // index of 1 Nov 2026
   var nov = document.getElementById('nov');
-  ['M','T','W','T','F','S','S'].forEach(function (l) { var s = document.createElement('span'); s.className = 'wd'; s.textContent = l; nov.appendChild(s); });
+  L.dayLetters.forEach(function (l) { var s = document.createElement('span'); s.className = 'wd'; s.textContent = l; nov.appendChild(s); });
   for (var k = 0; k < 6; k++) nov.appendChild(document.createElement('span')); // 1 Nov 2026 is a Sunday
   var mig = {}, head = {};
   for (var j = 0; j < 30; j++) {
@@ -840,7 +859,7 @@ document.documentElement.classList.add('js');
     nov.appendChild(el);
   }
   var nm = Object.keys(mig).length, nh = Object.keys(head).length;
-  document.getElementById('nov-count').textContent = nm + ' migraine ' + (nm === 1 ? 'day' : 'days') + ', ' + nh + ' headache ' + (nh === 1 ? 'day' : 'days');
+  document.getElementById('nov-count').textContent = L.monthCount(nm, nh);
 
   // Header hairline once the page scrolls
   var siteHead = document.querySelector('.site-head');
@@ -869,9 +888,9 @@ document.documentElement.classList.add('js');
   copy.addEventListener('click', function () {
     var panel = document.querySelector('.code-panel:not([hidden]) code');
     navigator.clipboard.writeText(panel.textContent).then(function () {
-      copy.textContent = 'Copied';
-      setTimeout(function () { copy.textContent = 'Copy code'; }, 1600);
-    }, function () { copy.textContent = 'Select the code to copy it'; });
+      copy.textContent = L.copied;
+      setTimeout(function () { copy.textContent = L.copy; }, 1600);
+    }, function () { copy.textContent = L.copyFailed; });
   });
 })();
 </script>

@@ -103,16 +103,18 @@ def main():
         'SHORT_PCT': str(sp), 'LONG_PCT': str(lp), 'SHORT_N': sn,
         'SHORT_W': str(round(sp / 25 * 100)), 'LONG_W': str(round(lp / 25 * 100)),
     }
-    page = (ROOT / 'src' / 'index.template.html').read_text()
-    if KOFI_URL:
-        page = page.replace('<!--kofi-->', '').replace('<!--/kofi-->', '')
-    else:
-        page = re.sub(r'<!--kofi-->.*?<!--/kofi-->', '', page, flags=re.S)
-    for k, v in values.items():
-        page = page.replace('{{' + k + '}}', v)
-    left = re.findall(r'\{\{[A-Z_]+\}\}', page)
-    assert not left, left
-    (ROOT / 'index.html').write_text(page)
+    # One page per language, same values. Keep src/index.de.template.html in step with the English one.
+    for template, target in [('index.template.html', 'index.html'), ('index.de.template.html', 'de.html')]:
+        page = (ROOT / 'src' / template).read_text()
+        if KOFI_URL:
+            page = page.replace('<!--kofi-->', '').replace('<!--/kofi-->', '')
+        else:
+            page = re.sub(r'<!--kofi-->.*?<!--/kofi-->', '', page, flags=re.S)
+        for k, v in values.items():
+            page = page.replace('{{' + k + '}}', v)
+        left = re.findall(r'\{\{[A-Z_]+\}\}', page)
+        assert not left, (template, left)
+        (ROOT / target).write_text(page)
     imp = (ROOT / 'src' / 'impressum.template.html').read_text()
     address_row = ''
     if IMPRESSUM_ADDRESS:
@@ -122,7 +124,7 @@ def main():
         imp = imp.replace('{{' + k + '}}', v)
     assert not re.findall(r'\{\{[A-Z_]+\}\}', imp)
     (ROOT / 'impressum.html').write_text(imp)
-    print('index.html written;', values['SHORT_PCT'], values['LONG_PCT'], values['SHORT_N'])
+    print('index.html, de.html, impressum.html written;', values['SHORT_PCT'], values['LONG_PCT'], values['SHORT_N'])
 
 
 main()
