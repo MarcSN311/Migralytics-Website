@@ -235,6 +235,10 @@ section { padding: clamp(72px, 11vw, 140px) 0 0; }
 .month .d[data-s="4"] { background: var(--i4); border-color: var(--i4); color: #fff; font-weight: 700; }
 .month .d.today { border: 2px solid var(--paper); color: var(--paper); }
 
+.cv-label { font-size: var(--t-sm); color: var(--ink-2); margin: 0 0 8px; }
+.cv-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 18px; }
+.cv-row i { aspect-ratio: 1; border-radius: 10px; }
+.cv-names { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; font-size: 12px; color: var(--ink-2); line-height: 1.25; margin-top: -8px; }
 .trig { list-style: none; margin: 0; padding: 0; }
 .trig li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
 .trig li:first-child { border-top: 0; padding-top: 0; }
@@ -498,6 +502,21 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
         <div class="ui" aria-hidden="true">
           <div class="month-head"><b>November</b><span id="nov-count"></span></div>
           <div class="month" id="nov"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Readable for every eye</h3>
+          <p>Every text uses Atkinson Hyperlegible, a typeface drawn for people with low vision, and the buttons are big enough to hit with a shaky hand.</p>
+          <p>The colours are checked against red-green colour blindness. A migraine gets darker the stronger it is, so the order still reads by brightness alone, and headache days stand apart in purple, which red-green colour blind eyes see as blue. Charts can also be shown as a table.</p>
+        </div>
+        <div class="ui" aria-hidden="true">
+          <p class="cv-label">As most people see it</p>
+          <div class="cv-row"><i style="background:var(--i1)"></i><i style="background:var(--i2)"></i><i style="background:var(--i3)"></i><i style="background:var(--i4)"></i><i style="background:var(--headache)"></i><i style="background:var(--clear)"></i></div>
+          <p class="cv-label">With red-green colour blindness (simulated)</p>
+          <div class="cv-row"><i style="background:#dfc948"></i><i style="background:#c5b02b"></i><i style="background:#94863a"></i><i style="background:#65604c"></i><i style="background:#356bc0"></i><i style="background:#31302b"></i></div>
+          <div class="cv-names"><span>Mild</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Headache</span><span>No headache</span></div>
         </div>
       </div>
 
