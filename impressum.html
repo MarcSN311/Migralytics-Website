@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum: MigraLytics</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1B1E24">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("assets/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+:root {
+  --night: #1B1E24; --line: #333842; --paper: #E6E1D8; --ink-2: #A39E94; --ink-3: #8A857C;
+  --sans: "Atkinson Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 400 1.125rem/1.6 var(--sans); }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+header .wrap { display: flex; align-items: center; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.406rem; text-decoration: none; letter-spacing: -0.01em; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+main.wrap { padding-top: clamp(48px, 9vw, 110px); padding-bottom: clamp(72px, 11vw, 140px); }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.43rem); font-weight: 300; letter-spacing: -0.015em; line-height: 1.08; margin: 0 0 12px; }
+.lede { color: var(--ink-2); margin: 0 0 48px; }
+dl { margin: 0; max-width: 40em; }
+dl div { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 8px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+dl div:last-child { border-bottom: 1px solid var(--line); }
+dt { color: var(--ink-2); }
+dd { margin: 0; }
+@media (max-width: 560px) { dl div { grid-template-columns: 1fr; gap: 2px; } }
+.back { display: inline-block; margin-top: 40px; color: var(--ink-2); }
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 0.889rem; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">MigraLytics</a></div></header>
+<main class="wrap">
+  <h1>Impressum</h1>
+  <p class="lede">Angaben gemäß § 5 DDG. <span lang="en">Legal notice for this website and the MigraLytics app.</span></p>
+  <dl>
+    <div><dt>Verantwortlich</dt><dd>Marc Schulz-Narres</dd></div>
+    
+    <div><dt>Kontakt</dt><dd>E-Mail: <a href="mailto:support@migralytics.app">support@migralytics.app</a></dd></div>
+  </dl>
+  <a class="back" href="./">Zurück zur Startseite</a>
+</main>
+<footer><div class="wrap">Diese Seite setzt keine Cookies und lädt nichts von Dritten.</div></footer>
+</body>
+</html>

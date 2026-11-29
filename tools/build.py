@@ -20,6 +20,10 @@ SAMPLE = ROOT / 'sample'
 PLAY_URL = 'https://play.google.com/store/apps/details?id=services.msnit.migralytics'
 # Ko-fi page (plain link, no Ko-fi widget scripts). Empty = the Ko-fi blocks are left out of the page.
 KOFI_URL = 'https://ko-fi.com/marcsn'
+# Impressum (impressum.html). ADDRESS: list of lines; empty = no address row yet.
+IMPRESSUM_NAME = 'Marc Schulz-Narres'
+IMPRESSUM_ADDRESS = []
+IMPRESSUM_EMAIL = 'support@migralytics.app'
 FILES = ['migralytics-export-sample.csv', 'migralytics-daylogs-sample.csv', 'migralytics-intakes-sample.csv']
 
 
@@ -109,6 +113,15 @@ def main():
     left = re.findall(r'\{\{[A-Z_]+\}\}', page)
     assert not left, left
     (ROOT / 'index.html').write_text(page)
+    imp = (ROOT / 'src' / 'impressum.template.html').read_text()
+    address_row = ''
+    if IMPRESSUM_ADDRESS:
+        lines = '<br>'.join(html.escape(line) for line in IMPRESSUM_ADDRESS)
+        address_row = f'<div><dt>Anschrift</dt><dd>{lines}</dd></div>'
+    for k, v in {'NAME': html.escape(IMPRESSUM_NAME), 'EMAIL': IMPRESSUM_EMAIL, 'ADDRESS_ROW': address_row}.items():
+        imp = imp.replace('{{' + k + '}}', v)
+    assert not re.findall(r'\{\{[A-Z_]+\}\}', imp)
+    (ROOT / 'impressum.html').write_text(imp)
     print('index.html written;', values['SHORT_PCT'], values['LONG_PCT'], values['SHORT_N'])
 
 
