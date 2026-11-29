@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / 'sample'
 PLAY_URL = 'https://play.google.com/store/apps/details?id=services.msnit.migralytics'
 # Ko-fi page (plain link, no Ko-fi widget scripts). Empty = the Ko-fi blocks are left out of the page.
-KOFI_URL = 'https://ko-fi.com/N1J12BJ0QK'
+KOFI_URL = 'https://ko-fi.com/marcsn'
 FILES = ['migralytics-export-sample.csv', 'migralytics-daylogs-sample.csv', 'migralytics-intakes-sample.csv']
 
 
