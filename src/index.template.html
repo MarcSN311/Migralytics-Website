@@ -310,6 +310,9 @@ section { padding: clamp(72px, 11vw, 140px) 0 0; }
 .ledger dt { color: var(--ink-2); }
 .ledger dd { margin: 0; }
 .free-why { color: var(--ink-2); margin: 28px 0 0; max-width: var(--measure); }
+.chip-in { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); max-width: var(--measure); }
+.chip-in h3 { font-size: var(--t-base); margin-bottom: 8px; }
+.chip-in p { color: var(--ink-2); margin: 0 0 18px; }
 @media (max-width: 820px) { .free { grid-template-columns: 1fr; } }
 
 /* Data people */
@@ -596,6 +599,11 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
           <div><dt>Selling or sharing your data</dt><dd>Impossible. We never have it.</dd></div>
         </dl>
         <p class="free-why">An app with no servers costs almost nothing to run, so there is no bill your data would need to pay. Health apps are often free because the user is the product. Here, you're just the user.</p>
+        <!--kofi--><div class="chip-in">
+          <h3>Want to help anyway?</h3>
+          <p>The one real cost is Apple: 99&nbsp;€ a year to publish an iPhone version, plus a Mac to build it on. If MigraLytics helps you, you can chip in on Ko-fi. The app stays free and complete either way.</p>
+          <a class="btn" href="{{KOFI_URL}}">Support MigraLytics on Ko-fi</a>
+        </div><!--/kofi-->
       </div>
     </div>
   </section>
@@ -675,7 +683,7 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
     <div class="wrap">
       <div class="sec-head"><h2 id="faq-h">Questions</h2></div>
       <div class="faq">
-        <details><summary>Is there an iPhone version?</summary><p>Not yet, and the reason is money, not code. The app already runs on iPhone. But publishing it in Apple's App Store costs 99&nbsp;€ a year, plus a Mac to build it on, and a free app without ads earns nothing to pay for either. If that changes, the iPhone version can follow quickly.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>Not yet, and the reason is money, not code. The app already runs on iPhone. But publishing it in Apple's App Store costs 99&nbsp;€ a year, plus a Mac to build it on, and a free app without ads earns nothing to pay for either. If that changes, the iPhone version can follow quickly.<!--kofi--> Want to help make it happen? <a href="{{KOFI_URL}}">Chip in on Ko-fi</a>.<!--/kofi--></p></details>
         <details><summary>What happens if I lose or replace my phone?</summary><p>Since nothing is in a cloud, your backup file is your safety net. Make one in Settings&nbsp;→ Backup, keep it somewhere safe (your own cloud drive works), and restore it on the new phone, right from the welcome screen.</p></details>
         <details><summary>Can I use it without location?</summary><p>Yes. Weather is optional. You can turn it off, or enter a home location by hand so the app never asks for GPS.</p></details>
         <details><summary>Does MigraLytics diagnose anything?</summary><p>No. It's a diary with careful statistics. When something is worth talking to a doctor about, such as frequent attacks or a lot of medication days, it says so calmly and leaves the diagnosis to them.</p></details>
@@ -703,6 +711,7 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
     <a class="brand" href="#top"><img src="assets/icon-192.png" alt="" width="24" height="24">MigraLytics</a>
     <nav aria-label="Footer">
       <a href="mailto:support@migralytics.app">support@migralytics.app</a>
+      <!--kofi--><a href="{{KOFI_URL}}">Support on Ko-fi</a><!--/kofi-->
       <a href="https://open-meteo.com">Weather data by Open-Meteo</a>
     </nav>
     <p>This website follows the app's rules: no cookies, no analytics, and every file, fonts included, comes from this site.</p>

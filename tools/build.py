@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = ROOT / 'sample'
 PLAY_URL = 'https://play.google.com/store/apps/details?id=services.msnit.migralytics'
+# Ko-fi page (plain link, no Ko-fi widget scripts). Empty = the Ko-fi blocks are left out of the page.
+KOFI_URL = ''
 FILES = ['migralytics-export-sample.csv', 'migralytics-daylogs-sample.csv', 'migralytics-intakes-sample.csv']
 
 
@@ -88,7 +90,7 @@ def main():
         z.write(r, 'analysis.R')
     episode_cols = len(open(SAMPLE / FILES[0]).readline().split(','))
     values = {
-        'PLAY_URL': PLAY_URL,
+        'PLAY_URL': PLAY_URL, 'KOFI_URL': KOFI_URL,
         'CODE_PY': highlight(py.read_text().rstrip(), PY_KW),
         'CODE_R': highlight(r.read_text().rstrip(), R_KW),
         'OUT_PY': html.escape(out_py), 'OUT_R': html.escape(out_r),
@@ -98,6 +100,10 @@ def main():
         'SHORT_W': str(round(sp / 25 * 100)), 'LONG_W': str(round(lp / 25 * 100)),
     }
     page = (ROOT / 'src' / 'index.template.html').read_text()
+    if KOFI_URL:
+        page = page.replace('<!--kofi-->', '').replace('<!--/kofi-->', '')
+    else:
+        page = re.sub(r'<!--kofi-->.*?<!--/kofi-->', '', page, flags=re.S)
     for k, v in values.items():
         page = page.replace('{{' + k + '}}', v)
     left = re.findall(r'\{\{[A-Z_]+\}\}', page)
