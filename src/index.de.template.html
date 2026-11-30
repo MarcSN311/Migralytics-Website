@@ -278,6 +278,21 @@ section { padding: clamp(72px, 11vw, 140px) 0 0; }
 .chips li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: var(--t-sm); }
 @media (max-width: 820px) { .modules { grid-template-columns: 1fr; } }
 
+.all { margin-top: clamp(32px, 5vw, 48px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.all summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 22px 0; font-weight: 700; font-size: var(--t-md); }
+.all summary::-webkit-details-marker { display: none; }
+.all summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-30%) rotate(45deg); transition: transform .2s; }
+.all[open] summary::after { transform: translateY(20%) rotate(-135deg); }
+.all summary .hide, .all[open] summary .show { display: none; }
+.all[open] summary .hide { display: inline; }
+.all-grid { columns: 3 18em; column-gap: clamp(28px, 4vw, 56px); padding: 8px 0 36px; }
+.all-grid div { break-inside: avoid; margin-bottom: 28px; }
+.all-grid h4 { margin: 0 0 8px; font-size: var(--t-base); }
+.all-grid ul { margin: 0; padding: 0; list-style: none; }
+.all-grid li { color: var(--ink-2); font-size: var(--t-sm); padding: 6px 0 6px 18px; position: relative; line-height: 1.45; }
+.all-grid li::before { content: ""; position: absolute; left: 2px; top: 0.95em; width: 6px; height: 6px; border-radius: 2px; background: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .all summary::after { transition: none; } }
+
 /* Privacy */
 .flow { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: stretch; gap: 0; }
 .phone {
@@ -576,6 +591,20 @@ footer p { margin: 0; width: 100%; color: var(--ink-3); }
           <li>Symptome</li><li>Aura und Warnzeichen</li><li>Schmerzort auf einem Kopfumriss</li><li>Wetter und Luftdruck</li><li>Warnung bei fallendem Luftdruck</li><li>Stress</li><li>Schlaf</li><li>Mahlzeiten und Trinken</li><li>Koffein und Alkohol</li><li>Bewegung</li><li>Check-ins morgens und abends</li><li>Periode und Zyklustag</li><li>Einschränkung und MIDAS-Score</li><li>Vorbeugende Behandlung</li><li>Eigene Symptome und Kopfschmerzarten</li>
         </ul>
       </div>
+      <details class="all">
+        <summary><span class="show">Alle Funktionen anzeigen</span><span class="hide">Funktionsliste ausblenden</span></summary>
+        <div class="all-grid">
+          <div><h4>Attacken eintragen</h4><ul><li>Migräne oder Kopfschmerz, mit Unterarten wie Spannungskopfschmerz, Cluster, Medikamentenübergebrauch, Nebenhöhlen oder Nacken, dazu eigene</li><li>Stärke 1–4, und wie sie sich während der Attacke verändert hat</li><li>Start mit einem Tipp im Tagebuch, über ein Widget, das App-Symbol oder die Benachrichtigung</li><li>Während sie läuft: Schlimmer, Besser, Vorbei und Medikament genommen, auch direkt aus der Benachrichtigung</li><li>Eine Erinnerung, wenn du vergessen hast, eine Attacke zu beenden</li><li>Symptome in Gruppen, eigene Symptome und Vorschläge aus deinen üblichen</li><li>Warnzeichen, Aura und Nachphase, mit Uhrzeiten</li><li>Schmerzort auf einem Kopfumriss, vorne und hinten</li><li>Einschränkung, Bettruhe, Notaufnahme und die MIDAS-Fragen</li><li>Was du gegen den Schmerz getan hast und wie gut es half</li><li>Vermutete Auslöser, Stress und Notizen</li><li>„Ist das derselbe Kopfschmerz, der wiederkommt?“</li><li>Ruhige Hinweise, wenn ein Symptom ärztlich abgeklärt werden sollte</li></ul></div>
+          <div><h4>Tagebuch</h4><ul><li>Kalender, Liste und Periodenansicht</li><li>Ein Heute-Bereich mit fälligen Einnahmen, offenen Check-ins und Attacken ohne Details</li><li>Vergangene Tage jederzeit nachtragen</li><li>Löschen per Wischen, immer mit Rückfrage</li></ul></div>
+          <div><h4>Tagesverlauf (optional)</h4><ul><li>Schlafzeiten und Schlafqualität</li><li>Mahlzeiten, lange Pausen ohne Essen, Trinken</li><li>Koffein, Alkohol, Bewegung und Stress</li><li>„Wie war heute?“, damit auch kopfschmerzfreie Tage zählen</li><li>Check-ins morgens und abends mit Erinnerung zu deinen Zeiten</li><li>Periode mit Zyklustag und geschätzter Zyklusphase</li></ul></div>
+          <div><h4>Medikamente</h4><ul><li>Akut- und Vorbeugemedikamente, nach Art sortiert</li><li>Mehrere Einnahmen pro Attacke und zwei Stunden später die Frage „Hat es geholfen?“</li><li>Countdown zum Übergebrauch mit 30-Tage-Diagramm</li><li>Vorbeugende Pläne: täglich, an Wochentagen oder alle paar Tage</li><li>Dosisänderung, Wechsel, Absetzen und frühere Behandlungen</li><li>Erinnerungen mit Genommen und Später direkt in der Benachrichtigung</li></ul></div>
+          <div><h4>Wetter und Orte</h4><ul><li>Stündliches Wetter und Luftdruck für deinen Aufenthaltsort, von Open-Meteo</li><li>Standort nur, wenn du etwas einträgst, auf etwa 10 km gerundet, oder ein von Hand eingegebener Wohnort</li><li>Eine Luftdruckkurve zu jeder Attacke und ein Blick auf die 24 Stunden davor</li><li>Reisen und Höhenwechsel</li><li>Eine optionale Warnung bei fallendem Luftdruck, nur wenn deine eigenen Daten zeigen, dass es zählt</li></ul></div>
+          <div><h4>Statistik</h4><ul><li>Migräne- und Kopfschmerztage im Vergleich zu deinem bisherigen Schnitt</li><li>Stunden mit Schmerz, mittlere Stärke, eingetragene Tage</li><li>Ein 12-Wochen-Überblick und jeder Monat als Balken oder Tabelle</li><li>Auswirkung: Tage mit Einschränkung und dein MIDAS-Score</li><li>Ein ruhiger Hinweis, wenn die Attacken die Schwelle zur chronischen Migräne erreichen</li><li>Muster: Tageszeit, Wochentag, rund um die Periode, Vorlauf der Warnzeichen, deine typische Attacke</li><li>Medikamente: was wirkt, frühe und späte Einnahme, wiederkehrender Kopfschmerz, Vorbeugung vorher und nachher, wie regelmäßig du sie genommen hast</li><li>Auslöser mit Anzahlen, Spannbreiten und Verlässlichkeit</li></ul></div>
+          <div><h4>Bericht, Export und Backup</h4><ul><li>PDF-Bericht: Übersichtsseite, Diagramme, Jahreskalender, Muster und das komplette Tagebuch als Tabelle</li><li>Hebt hervor, was seit deinem letzten Bericht neu ist</li><li>CSV mit Attacken, Tagen und Einnahmen, dazu JSON</li><li>In einen Ordner deiner Wahl speichern oder teilen</li><li>Vollständiges Backup und Wiederherstellen, auch direkt auf dem Startbildschirm</li><li>Ein automatisches Backup vor jedem Update</li><li>Eine Warnung, bevor der Speicher voll ist</li></ul></div>
+          <div><h4>Alltag</h4><ul><li>Widgets: ein anpassbares Haupt-Widget, Migräne und Kopfschmerz mit einem Tipp, ein Widget für die laufende Attacke und die letzten 12 Wochen</li><li>Schnellzugriffe über das App-Symbol</li><li>Zeitzonen: Einträge behalten die Uhrzeit vor Ort, frühere Einträge lassen sich korrigieren</li><li>Deutsch und Englisch</li><li>Eine kurze Einführung beim ersten Start und eine Hilfe</li></ul></div>
+        </div>
+      </details>
+
     </div>
   </section>
 
